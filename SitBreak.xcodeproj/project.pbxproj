@@ -1,0 +1,511 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17FB8CDCD80D234000A3E676 /* MacRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432E5915E6BCEEFF270FE37C /* MacRootView.swift */; };
+		1F59DCBB98E6FA19B0CD9744 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6E46697071EEED62CE01698C /* Assets.xcassets */; };
+		21C6639DAAF49AAEB91E9539 /* MacReminderPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7A385423978C2418A7043E /* MacReminderPresenter.swift */; };
+		28EE5A01101E03D354014746 /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18544909C45923FD464A546E /* NotificationScheduler.swift */; };
+		2B89C29FF3217A0DB7AEB84F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0660E0AC8660A8A001CD5399 /* Theme.swift */; };
+		350F6599FBDA90C7BFB86F4F /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92E9D22FA9A0C59DB617614 /* SessionController.swift */; };
+		3886EAEC0E4282CFD903D7F3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C12A216A4232D317F71258 /* SettingsView.swift */; };
+		3DECC5F544C12F4F5026B84A /* StatusHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA351CE56188BC8A7B7296D /* StatusHero.swift */; };
+		425B5A3D307EC5B0C61A8074 /* ReminderScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980A1D90952AC16CAF1B341F /* ReminderScreen.swift */; };
+		4FFD82A79FACFDE85EF9C6FB /* ReminderScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980A1D90952AC16CAF1B341F /* ReminderScreen.swift */; };
+		5296AC5B04B00CA3F1BBBFFF /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA1572F845B05614140A011 /* SyncEngine.swift */; };
+		61376B0C319CBFA115C30869 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6E46697071EEED62CE01698C /* Assets.xcassets */; };
+		656C8F42D22726DC89C7667A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0660E0AC8660A8A001CD5399 /* Theme.swift */; };
+		6D5F2E4AC57E26AAF045A1B0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 249421CB7807E3CCF981F80C /* Models.swift */; };
+		76CEAB34F37FA05EF16141B0 /* PhoneRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF093345DECE1193E55BDC09 /* PhoneRootView.swift */; };
+		7CE8640988995C8D5B559DDC /* StatusHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA351CE56188BC8A7B7296D /* StatusHero.swift */; };
+		7F8EB0A9699940E54E816A83 /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92E9D22FA9A0C59DB617614 /* SessionController.swift */; };
+		83F0F02C8547CB694307109C /* MacAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99351152B6C461655E6FDB15 /* MacAppDelegate.swift */; };
+		9E9CAF23B8CF0CF910DCE4E6 /* ActionButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CA983401D08B98ED1016FE1 /* ActionButtons.swift */; };
+		C1858080213B11D1B901E13D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C12A216A4232D317F71258 /* SettingsView.swift */; };
+		C6952CAE0057817DBAD72776 /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18544909C45923FD464A546E /* NotificationScheduler.swift */; };
+		C7BD145E35BCB8012B812C5B /* SitBreakMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81F75D5AE9C3F43FA463C586 /* SitBreakMacApp.swift */; };
+		CE2EB4E5C27BA05780691B4B /* ActionButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CA983401D08B98ED1016FE1 /* ActionButtons.swift */; };
+		D1A0F87CDA5C9D56669164D8 /* IdleMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD3D6F6D4D84D42AEF5EDCF /* IdleMonitor.swift */; };
+		DA33ED85986E6F47A5F2C41B /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA1572F845B05614140A011 /* SyncEngine.swift */; };
+		DBEC6D9D0DA4DD79A381AC93 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 249421CB7807E3CCF981F80C /* Models.swift */; };
+		F8D7640D5CEF43822729D12F /* SitBreakiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B6EAA214CB3011D720F7EA /* SitBreakiOSApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0660E0AC8660A8A001CD5399 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		0CA983401D08B98ED1016FE1 /* ActionButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButtons.swift; sourceTree = "<group>"; };
+		123F382BE68AA29DC3D35EEC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		18544909C45923FD464A546E /* NotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationScheduler.swift; sourceTree = "<group>"; };
+		249421CB7807E3CCF981F80C /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		2ECF89CC46A72BB4F87E7D3F /* SitBreakMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SitBreakMac.entitlements; sourceTree = "<group>"; };
+		432E5915E6BCEEFF270FE37C /* MacRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacRootView.swift; sourceTree = "<group>"; };
+		4EA351CE56188BC8A7B7296D /* StatusHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusHero.swift; sourceTree = "<group>"; };
+		53B6EAA214CB3011D720F7EA /* SitBreakiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SitBreakiOSApp.swift; sourceTree = "<group>"; };
+		6B43A9AD75A5CBF2F1F3580C /* SitBreakMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SitBreakMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E46697071EEED62CE01698C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		81F75D5AE9C3F43FA463C586 /* SitBreakMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SitBreakMacApp.swift; sourceTree = "<group>"; };
+		8FD3D6F6D4D84D42AEF5EDCF /* IdleMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdleMonitor.swift; sourceTree = "<group>"; };
+		97C12A216A4232D317F71258 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		980A1D90952AC16CAF1B341F /* ReminderScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScreen.swift; sourceTree = "<group>"; };
+		99351152B6C461655E6FDB15 /* MacAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAppDelegate.swift; sourceTree = "<group>"; };
+		9F7A385423978C2418A7043E /* MacReminderPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacReminderPresenter.swift; sourceTree = "<group>"; };
+		D92E9D22FA9A0C59DB617614 /* SessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionController.swift; sourceTree = "<group>"; };
+		E850AAAF4044C22F8E600F10 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EDA1572F845B05614140A011 /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncEngine.swift; sourceTree = "<group>"; };
+		FBE6420FC5039A266714ACF5 /* SitBreakiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SitBreakiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF093345DECE1193E55BDC09 /* PhoneRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRootView.swift; sourceTree = "<group>"; };
+		FF1B1F7EFA57D57CBFBFB4B1 /* SitBreakiOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SitBreakiOS.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2F3862470DC48284384D7643 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0CA983401D08B98ED1016FE1 /* ActionButtons.swift */,
+				6E46697071EEED62CE01698C /* Assets.xcassets */,
+				249421CB7807E3CCF981F80C /* Models.swift */,
+				18544909C45923FD464A546E /* NotificationScheduler.swift */,
+				980A1D90952AC16CAF1B341F /* ReminderScreen.swift */,
+				D92E9D22FA9A0C59DB617614 /* SessionController.swift */,
+				97C12A216A4232D317F71258 /* SettingsView.swift */,
+				4EA351CE56188BC8A7B7296D /* StatusHero.swift */,
+				EDA1572F845B05614140A011 /* SyncEngine.swift */,
+				0660E0AC8660A8A001CD5399 /* Theme.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		391F19F25C0BB778B1A786B4 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				8FD3D6F6D4D84D42AEF5EDCF /* IdleMonitor.swift */,
+				123F382BE68AA29DC3D35EEC /* Info.plist */,
+				99351152B6C461655E6FDB15 /* MacAppDelegate.swift */,
+				9F7A385423978C2418A7043E /* MacReminderPresenter.swift */,
+				432E5915E6BCEEFF270FE37C /* MacRootView.swift */,
+				2ECF89CC46A72BB4F87E7D3F /* SitBreakMac.entitlements */,
+				81F75D5AE9C3F43FA463C586 /* SitBreakMacApp.swift */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		512E7300D4034B5BF85C1D94 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E850AAAF4044C22F8E600F10 /* Info.plist */,
+				FF093345DECE1193E55BDC09 /* PhoneRootView.swift */,
+				FF1B1F7EFA57D57CBFBFB4B1 /* SitBreakiOS.entitlements */,
+				53B6EAA214CB3011D720F7EA /* SitBreakiOSApp.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		58335A675544B06C357E31A9 = {
+			isa = PBXGroup;
+			children = (
+				512E7300D4034B5BF85C1D94 /* iOS */,
+				391F19F25C0BB778B1A786B4 /* Mac */,
+				2F3862470DC48284384D7643 /* Shared */,
+				744EC89D627A9275E380B06D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		744EC89D627A9275E380B06D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FBE6420FC5039A266714ACF5 /* SitBreakiOS.app */,
+				6B43A9AD75A5CBF2F1F3580C /* SitBreakMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7B4BFD7903D7ADCE1D08F84E /* SitBreakMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E4EF85B8B1F9953855A37497 /* Build configuration list for PBXNativeTarget "SitBreakMac" */;
+			buildPhases = (
+				2870F6523ED840509420D874 /* Sources */,
+				38B0D567712B9778B5F0A201 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SitBreakMac;
+			packageProductDependencies = (
+			);
+			productName = SitBreakMac;
+			productReference = 6B43A9AD75A5CBF2F1F3580C /* SitBreakMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B464C21B0E0A2EDDD97E9329 /* SitBreakiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2FABA5C97AF1C10ACBD94477 /* Build configuration list for PBXNativeTarget "SitBreakiOS" */;
+			buildPhases = (
+				F2082C822D652135285DB4E5 /* Sources */,
+				1BED1516952D4C5B934E6341 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SitBreakiOS;
+			packageProductDependencies = (
+			);
+			productName = SitBreakiOS;
+			productReference = FBE6420FC5039A266714ACF5 /* SitBreakiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C50BD6987E1BFF6D2C316F7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7B4BFD7903D7ADCE1D08F84E = {
+						DevelopmentTeam = 4J6QFDHMK2;
+						ProvisioningStyle = Automatic;
+					};
+					B464C21B0E0A2EDDD97E9329 = {
+						DevelopmentTeam = 4J6QFDHMK2;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 15DB69F4CFD466707B39111E /* Build configuration list for PBXProject "SitBreak" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 58335A675544B06C357E31A9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 744EC89D627A9275E380B06D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7B4BFD7903D7ADCE1D08F84E /* SitBreakMac */,
+				B464C21B0E0A2EDDD97E9329 /* SitBreakiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1BED1516952D4C5B934E6341 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				61376B0C319CBFA115C30869 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38B0D567712B9778B5F0A201 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F59DCBB98E6FA19B0CD9744 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2870F6523ED840509420D874 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E9CAF23B8CF0CF910DCE4E6 /* ActionButtons.swift in Sources */,
+				D1A0F87CDA5C9D56669164D8 /* IdleMonitor.swift in Sources */,
+				83F0F02C8547CB694307109C /* MacAppDelegate.swift in Sources */,
+				21C6639DAAF49AAEB91E9539 /* MacReminderPresenter.swift in Sources */,
+				17FB8CDCD80D234000A3E676 /* MacRootView.swift in Sources */,
+				DBEC6D9D0DA4DD79A381AC93 /* Models.swift in Sources */,
+				C6952CAE0057817DBAD72776 /* NotificationScheduler.swift in Sources */,
+				425B5A3D307EC5B0C61A8074 /* ReminderScreen.swift in Sources */,
+				350F6599FBDA90C7BFB86F4F /* SessionController.swift in Sources */,
+				3886EAEC0E4282CFD903D7F3 /* SettingsView.swift in Sources */,
+				C7BD145E35BCB8012B812C5B /* SitBreakMacApp.swift in Sources */,
+				7CE8640988995C8D5B559DDC /* StatusHero.swift in Sources */,
+				5296AC5B04B00CA3F1BBBFFF /* SyncEngine.swift in Sources */,
+				2B89C29FF3217A0DB7AEB84F /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2082C822D652135285DB4E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE2EB4E5C27BA05780691B4B /* ActionButtons.swift in Sources */,
+				6D5F2E4AC57E26AAF045A1B0 /* Models.swift in Sources */,
+				28EE5A01101E03D354014746 /* NotificationScheduler.swift in Sources */,
+				76CEAB34F37FA05EF16141B0 /* PhoneRootView.swift in Sources */,
+				4FFD82A79FACFDE85EF9C6FB /* ReminderScreen.swift in Sources */,
+				7F8EB0A9699940E54E816A83 /* SessionController.swift in Sources */,
+				C1858080213B11D1B901E13D /* SettingsView.swift in Sources */,
+				F8D7640D5CEF43822729D12F /* SitBreakiOSApp.swift in Sources */,
+				3DECC5F544C12F4F5026B84A /* StatusHero.swift in Sources */,
+				DA33ED85986E6F47A5F2C41B /* SyncEngine.swift in Sources */,
+				656C8F42D22726DC89C7667A /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		025E152D84533B40C627E096 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 4J6QFDHMK2;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		582535B5E5E07FE15EE45AD4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mac/SitBreakMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.kylebing.SitBreak.mac;
+				PRODUCT_MODULE_NAME = SitBreakMac;
+				PRODUCT_NAME = "起身";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AF09D438E0EA099A8362A0A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iOS/SitBreakiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.kylebing.SitBreak;
+				PRODUCT_MODULE_NAME = SitBreakiOS;
+				PRODUCT_NAME = "起身";
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B1E40C526DD8CCDC5608AD7A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 4J6QFDHMK2;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EAD34727F27C5688CB96595D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iOS/SitBreakiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.kylebing.SitBreak;
+				PRODUCT_MODULE_NAME = SitBreakiOS;
+				PRODUCT_NAME = "起身";
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FB0B293F8E4384729AABC299 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mac/SitBreakMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.kylebing.SitBreak.mac;
+				PRODUCT_MODULE_NAME = SitBreakMac;
+				PRODUCT_NAME = "起身";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		15DB69F4CFD466707B39111E /* Build configuration list for PBXProject "SitBreak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				025E152D84533B40C627E096 /* Debug */,
+				B1E40C526DD8CCDC5608AD7A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2FABA5C97AF1C10ACBD94477 /* Build configuration list for PBXNativeTarget "SitBreakiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EAD34727F27C5688CB96595D /* Debug */,
+				AF09D438E0EA099A8362A0A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E4EF85B8B1F9953855A37497 /* Build configuration list for PBXNativeTarget "SitBreakMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				582535B5E5E07FE15EE45AD4 /* Debug */,
+				FB0B293F8E4384729AABC299 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4C50BD6987E1BFF6D2C316F7 /* Project object */;
+}
