@@ -48,6 +48,9 @@ struct PhoneRootView: View {
                 && session.settings.reminderStyle == .fullscreen {
                 ReminderScreen()
                     .transition(.opacity)
+            } else if session.snapshot.phase == .resting && !session.snapshot.isMutedToday {
+                RestCountdownScreen()
+                    .transition(.opacity)
             }
         }
         .preferredColorScheme(.dark)

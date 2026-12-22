@@ -51,6 +51,7 @@ struct MacRootView: View {
         }
         .onAppear {
             session.start()
+            MacReminderPresenter.shared.update(session: session)
         }
         .onChange(of: session.snapshot.phase) { _, _ in
             MacReminderPresenter.shared.update(session: session)
