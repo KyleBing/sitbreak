@@ -16,7 +16,7 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
         let center = UNUserNotificationCenter.current()
         center.delegate = self
 
-        let done = UNNotificationAction(identifier: Self.doneID, title: "已活动", options: [.foreground])
+        let done = UNNotificationAction(identifier: Self.doneID, title: "这就去", options: [.foreground])
         let snooze = UNNotificationAction(identifier: Self.snoozeID, title: "稍后", options: [])
         let mute = UNNotificationAction(identifier: Self.muteID, title: "今天先不用", options: [])
         let category = UNNotificationCategory(

@@ -15,7 +15,7 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     settingCard(title: "坐多久提醒", value: "\(Int(sitMinutes)) 分钟") {
-                        Slider(value: $sitMinutes, in: 1...90, step: 1)
+                        Slider(value: $sitMinutes, in: 5...90, step: 5)
                             .tint(Theme.amber)
                     }
 
@@ -93,7 +93,7 @@ struct SettingsView: View {
                 }
             }
             .onAppear {
-                sitMinutes = Double(session.settings.sitMinutes)
+                sitMinutes = Self.snappedSitMinutes(session.settings.sitMinutes)
                 restMinutes = Double(session.settings.restMinutes)
                 style = session.settings.reminderStyle
                 if style == .notification {
@@ -122,9 +122,14 @@ struct SettingsView: View {
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
+    private static func snappedSitMinutes(_ minutes: Int) -> Double {
+        let stepped = (minutes / 5) * 5
+        return Double(min(90, max(5, stepped == 0 ? 5 : stepped)))
+    }
+
     private func apply() {
         var next = session.settings
-        next.sitMinutes = Int(sitMinutes)
+        next.sitMinutes = Int(Self.snappedSitMinutes(Int(sitMinutes)))
         next.restMinutes = Int(restMinutes)
         next.reminderStyle = style
         session.updateSettings(next)

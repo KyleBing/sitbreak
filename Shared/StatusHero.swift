@@ -58,7 +58,7 @@ struct StatusHero: View {
         }
         switch session.snapshot.phase {
         case .waiting:
-            return session.role == .mac ? "动一下鼠标或键盘，就会开始计时" : "点开始，或等 Mac 同步过来"
+            return session.role == .mac ? "按一下键盘，或点一下鼠标，就会开始计时" : "点开始，或等 Mac 同步过来"
         case .sitting:
             return "坐满 \(session.settings.sitMinutes) 分钟后提醒你起来"
         case .reminding:

@@ -28,6 +28,8 @@ struct MacRootView: View {
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .focusable(false)
+                .focusEffectDisabled()
             }
 
             StatusHero(large: false)
@@ -41,6 +43,7 @@ struct MacRootView: View {
         .frame(minWidth: 380, minHeight: 620)
         .background(Theme.bg)
         .preferredColorScheme(.dark)
+        .focusEffectDisabled()
         .sheet(isPresented: $session.showSettings) {
             SettingsView()
                 .environmentObject(session)
@@ -65,29 +68,85 @@ struct MacMenuView: View {
     @EnvironmentObject private var session: SessionController
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             Text(session.phaseTitle)
                 .font(.headline)
             Text(session.snapshot.phase == .reminding ? "该起来了" : session.clockText(session.remainingSeconds))
                 .font(.system(size: 22, weight: .bold, design: .rounded))
-            Divider()
-            Button("已活动") { session.handle(.done, fromRemote: false) }
-            Button("稍后") { session.handle(.snooze, fromRemote: false) }
-            if session.snapshot.isMutedToday {
-                Button("恢复提醒") { session.handle(.resume, fromRemote: false) }
-            } else {
-                Button("今天先不用") { session.handle(.muteToday, fromRemote: false) }
+
+            HStack(spacing: 8) {
+                menuButton(doneTitle, symbol: doneSymbol, fill: Theme.go) {
+                    if session.snapshot.phase == .resting {
+                        session.handle(.startSitting, fromRemote: false)
+                    } else {
+                        session.handle(.done, fromRemote: false)
+                    }
+                }
+                menuButton("稍后", symbol: "clock.arrow.circlepath", fill: Theme.later) {
+                    session.handle(.snooze, fromRemote: false)
+                }
+                if session.snapshot.isMutedToday {
+                    menuButton("恢复提醒", symbol: "bell.fill", fill: Theme.amber, text: .black) {
+                        session.handle(.resume, fromRemote: false)
+                    }
+                } else {
+                    menuButton("今天先不用", symbol: "moon.zzz.fill", fill: Theme.mute) {
+                        session.handle(.muteToday, fromRemote: false)
+                    }
+                }
             }
+
             Divider()
-            Button("打开起身") {
-                NSApp.activate(ignoringOtherApps: true)
-                NSApp.windows.first { $0.title == "起身" }?.makeKeyAndOrderFront(nil)
+            HStack(spacing: 20) {
+                Button("打开起身") {
+                    MacAppDelegate.showMainWindow()
+                }
+                Button("退出起身") {
+                    MacAppDelegate.quitForReal()
+                }
             }
-            Divider()
-            Button("退出起身") {
-                MacAppDelegate.quitForReal()
-            }
+            .buttonStyle(.plain)
+            .font(.body)
+            .frame(maxWidth: .infinity)
         }
-        .padding(8)
+        .padding(12)
+        .frame(width: 340)
+        .focusEffectDisabled()
+    }
+
+    private var doneTitle: String {
+        switch session.snapshot.phase {
+        case .resting: return "继续"
+        case .reminding: return "这就去"
+        default: return "已活动"
+        }
+    }
+
+    private var doneSymbol: String {
+        session.snapshot.phase == .resting ? "play.fill" : "figure.walk"
+    }
+
+    private func menuButton(
+        _ title: String,
+        symbol: String,
+        fill: Color,
+        text: Color = .white,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: symbol)
+                    .font(.system(size: 15, weight: .bold))
+                Text(title)
+                    .font(.system(size: 12, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .foregroundStyle(text)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(fill)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 }

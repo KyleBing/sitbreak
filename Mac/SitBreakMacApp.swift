@@ -17,7 +17,8 @@ struct SitBreakMacApp: App {
             MacMenuView()
                 .environmentObject(session)
         } label: {
-            Label(session.menuTitle, systemImage: session.snapshot.phase == .reminding ? "figure.walk" : "timer")
+            Label(session.menuTitle, systemImage: "figure.walk")
         }
+        .menuBarExtraStyle(.window)
     }
 }

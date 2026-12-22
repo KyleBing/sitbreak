@@ -15,6 +15,7 @@ final class SessionController: ObservableObject {
     @Published var now = Date()
     @Published var showSettings = false
     @Published private(set) var idleSeconds: TimeInterval = 0
+    @Published private(set) var workResumeSeconds: TimeInterval = 0
     @Published private(set) var notificationStatus = "通知权限检查中"
 
     let role: DeviceRole
@@ -220,6 +221,7 @@ final class SessionController: ObservableObject {
         now = Date()
         #if os(macOS)
         idleSeconds = IdleMonitor.seconds()
+        workResumeSeconds = IdleMonitor.secondsSinceWorkInput()
         macTick()
         #else
         phoneTick()
@@ -250,7 +252,7 @@ final class SessionController: ObservableObject {
 
         switch next.phase {
         case .waiting:
-            if idleSeconds < 2 {
+            if workResumeSeconds < 2 {
                 next.phase = .sitting
                 next.sitStartedAt = now
                 bump(&next)

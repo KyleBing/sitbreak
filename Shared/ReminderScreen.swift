@@ -29,5 +29,6 @@ struct ReminderScreen: View {
             .padding(.bottom, 24)
         }
         .preferredColorScheme(.dark)
+        .focusEffectDisabled()
     }
 }

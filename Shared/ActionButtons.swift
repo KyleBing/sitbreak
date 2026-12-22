@@ -27,7 +27,7 @@ struct ActionButtons: View {
 
             if session.snapshot.phase == .reminding || session.snapshot.phase == .sitting || session.snapshot.phase == .snoozed || session.snapshot.phase == .resting {
                 symbolButton(
-                    title: session.snapshot.phase == .resting ? "休息结束，继续" : "已活动",
+                    title: doneTitle,
                     symbol: "figure.walk",
                     bounce: doneBounce,
                     fill: Theme.go,
@@ -79,6 +79,14 @@ struct ActionButtons: View {
                     session.handle(.muteToday, fromRemote: false)
                 }
             }
+        }
+    }
+
+    private var doneTitle: String {
+        switch session.snapshot.phase {
+        case .resting: return "休息结束，继续"
+        case .reminding: return "这就去"
+        default: return "已活动"
         }
     }
 
