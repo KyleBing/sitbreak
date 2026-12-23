@@ -17,6 +17,8 @@ final class SyncEngine: NSObject, ObservableObject {
 
     var onSnapshot: ((SessionSnapshot) -> Void)?
     var onCommand: ((SessionCommand, DeviceRole) -> Void)?
+    var onHistory: ((ActivityLogPayload) -> Void)?
+    var onPeerConnected: (() -> Void)?
 
     private let role: DeviceRole
     private let serviceType = "sitbreak-sync"
@@ -30,9 +32,11 @@ final class SyncEngine: NSObject, ObservableObject {
 
     private let container = CKContainer(identifier: "iCloud.cn.kylebing.SitBreak")
     private let recordID = CKRecord.ID(recordName: "current-session")
+    private let historyRecordID = CKRecord.ID(recordName: "activity-log")
     private var cloudTimer: Timer?
     private var lastCloudUpdatedAt: Date?
     private var lastCloudMacSeenAt: Date?
+    private var lastCloudHistoryUpdatedAt: Date?
 
     init(role: DeviceRole) {
         self.role = role
@@ -53,14 +57,20 @@ final class SyncEngine: NSObject, ObservableObject {
     }
 
     func publish(_ snapshot: SessionSnapshot) {
-        let envelope = SyncEnvelope(kind: .snapshot, snapshot: snapshot, command: nil, sentAt: Date(), sentBy: role)
+        let envelope = SyncEnvelope(kind: .snapshot, snapshot: snapshot, command: nil, history: nil, sentAt: Date(), sentBy: role)
         sendNearby(envelope)
         Task { await saveCloud(snapshot) }
     }
 
     func send(command: SessionCommand) {
-        let envelope = SyncEnvelope(kind: .command, snapshot: nil, command: command, sentAt: Date(), sentBy: role)
+        let envelope = SyncEnvelope(kind: .command, snapshot: nil, command: command, history: nil, sentAt: Date(), sentBy: role)
         sendNearby(envelope)
+    }
+
+    func publish(history: ActivityLogPayload) {
+        let envelope = SyncEnvelope(kind: .history, snapshot: nil, command: nil, history: history, sentAt: Date(), sentBy: role)
+        sendNearby(envelope)
+        Task { await saveCloudHistory(history) }
     }
 
     private func startNearby() {
@@ -97,6 +107,10 @@ final class SyncEngine: NSObject, ObservableObject {
         case .command:
             if let command = envelope.command {
                 onCommand?(command, envelope.sentBy)
+            }
+        case .history:
+            if let history = envelope.history {
+                onHistory?(history)
             }
         }
     }
@@ -135,13 +149,34 @@ final class SyncEngine: NSObject, ObservableObject {
                 lastCloudMacSeenAt = snapshot.lastMacSeenAt
                 onSnapshot?(snapshot)
             }
+            await pullCloudHistory()
             refreshStatus()
         } catch let error as CKError where error.code == .unknownItem {
             cloudAvailable = true
+            await pullCloudHistory()
             refreshStatus()
         } catch {
             cloudAvailable = false
             refreshStatus()
+        }
+    }
+
+    private func pullCloudHistory() async {
+        do {
+            let record = try await container.privateCloudDatabase.record(for: historyRecordID)
+            guard let payload = record["payload"] as? String,
+                  let data = payload.data(using: .utf8),
+                  let history = try? JSONDecoder().decode(ActivityLogPayload.self, from: data) else {
+                return
+            }
+            if lastCloudHistoryUpdatedAt == nil || history.updatedAt > lastCloudHistoryUpdatedAt! {
+                lastCloudHistoryUpdatedAt = history.updatedAt
+                onHistory?(history)
+            }
+        } catch let error as CKError where error.code == .unknownItem {
+            return
+        } catch {
+            return
         }
     }
 
@@ -175,6 +210,40 @@ final class SyncEngine: NSObject, ObservableObject {
         }
     }
 
+    private func saveCloudHistory(_ history: ActivityLogPayload) async {
+        do {
+            let status = try await container.accountStatus()
+            guard status == .available else { return }
+            let database = container.privateCloudDatabase
+            let record: CKRecord
+            var merged = history
+            do {
+                record = try await database.record(for: historyRecordID)
+                if let payload = record["payload"] as? String,
+                   let data = payload.data(using: .utf8),
+                   let remote = try? JSONDecoder().decode(ActivityLogPayload.self, from: data) {
+                    merged.spans = ActivityStore.coalesce(remote.spans + history.spans)
+                    merged.updatedAt = Date()
+                }
+            } catch let error as CKError where error.code == .unknownItem {
+                record = CKRecord(recordType: "ActivityLog", recordID: historyRecordID)
+            }
+            let data = try JSONEncoder().encode(merged)
+            record["payload"] = String(data: data, encoding: .utf8) as CKRecordValue?
+            record["updatedAt"] = merged.updatedAt as CKRecordValue
+            _ = try await database.save(record)
+            lastCloudHistoryUpdatedAt = merged.updatedAt
+            if merged.spans != history.spans {
+                onHistory?(merged)
+            }
+            cloudAvailable = true
+            refreshStatus()
+        } catch {
+            cloudAvailable = false
+            refreshStatus()
+        }
+    }
+
     private func refreshStatus() {
         nearbyConnected = !(session?.connectedPeers.isEmpty ?? true)
         if nearbyConnected && cloudAvailable {
@@ -193,6 +262,9 @@ extension SyncEngine: MCSessionDelegate {
     nonisolated func session(_ session: MCSession, peer peerID: MCPeerID, didChange state: MCSessionState) {
         Task { @MainActor in
             self.refreshStatus()
+            if state == .connected {
+                self.onPeerConnected?()
+            }
         }
     }
 

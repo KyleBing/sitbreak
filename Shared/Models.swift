@@ -32,6 +32,66 @@ enum SessionPhase: String, Codable {
     case reminding
     case resting
     case snoozed
+
+    var activityKind: ActivityKind? {
+        switch self {
+        case .sitting, .reminding, .snoozed: return .work
+        case .resting: return .rest
+        case .waiting: return nil
+        }
+    }
+}
+
+enum ActivityKind: String, Codable {
+    case work
+    case rest
+
+    var title: String {
+        switch self {
+        case .work: return "工作"
+        case .rest: return "休息"
+        }
+    }
+}
+
+struct ActivitySpan: Codable, Equatable, Identifiable {
+    var id: UUID
+    var kind: ActivityKind
+    var startedAt: Date
+    var endedAt: Date?
+
+    func endDate(now: Date) -> Date {
+        endedAt ?? now
+    }
+
+    func duration(now: Date) -> TimeInterval {
+        max(0, endDate(now: now).timeIntervalSince(startedAt))
+    }
+}
+
+struct ActivityLogPayload: Codable, Equatable {
+    var spans: [ActivitySpan]
+    var updatedAt: Date
+}
+
+struct DayActivitySummary: Equatable {
+    var day: Date
+    var restCount: Int
+    var restSeconds: TimeInterval
+    var workSeconds: TimeInterval
+    var spans: [ClippedActivitySpan]
+}
+
+struct ClippedActivitySpan: Equatable, Identifiable {
+    var id: UUID
+    var kind: ActivityKind
+    var startedAt: Date
+    var endedAt: Date
+    var ongoing: Bool
+
+    var duration: TimeInterval {
+        max(0, endedAt.timeIntervalSince(startedAt))
+    }
 }
 
 struct SitSettings: Codable, Equatable {
@@ -104,11 +164,13 @@ struct SyncEnvelope: Codable {
     enum Kind: String, Codable {
         case snapshot
         case command
+        case history
     }
 
     var kind: Kind
     var snapshot: SessionSnapshot?
     var command: SessionCommand?
+    var history: ActivityLogPayload?
     var sentAt: Date
     var sentBy: DeviceRole
 }

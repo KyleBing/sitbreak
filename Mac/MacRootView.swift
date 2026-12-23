@@ -4,6 +4,7 @@ import SwiftUI
 struct MacRootView: View {
     @EnvironmentObject private var session: SessionController
     @State private var settingsBounce = 0
+    @State private var statsBounce = 0
 
     var body: some View {
         VStack(spacing: 22) {
@@ -16,6 +17,20 @@ struct MacRootView: View {
                         .foregroundStyle(Theme.secondary)
                 }
                 Spacer()
+                Button {
+                    statsBounce += 1
+                    session.showStats = true
+                } label: {
+                    Image(systemName: "chart.bar.fill")
+                        .font(.system(size: 16, weight: .bold))
+                        .symbolEffect(.bounce, value: statsBounce)
+                        .frame(width: 40, height: 40)
+                        .background(Theme.cardRaised)
+                        .clipShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .focusable(false)
+                .focusEffectDisabled()
                 Button {
                     settingsBounce += 1
                     session.showSettings = true
@@ -38,9 +53,11 @@ struct MacRootView: View {
             Text("键鼠停满 3 分钟，会当作你已经起来过")
                 .font(.footnote)
                 .foregroundStyle(Theme.secondary)
+
+            StatsSummaryCard()
         }
         .padding(24)
-        .frame(minWidth: 380, minHeight: 620)
+        .frame(minWidth: 380, minHeight: 640)
         .background(Theme.bg)
         .preferredColorScheme(.dark)
         .focusEffectDisabled()
@@ -48,6 +65,11 @@ struct MacRootView: View {
             SettingsView()
                 .environmentObject(session)
                 .frame(width: 420, height: 560)
+        }
+        .sheet(isPresented: $session.showStats) {
+            StatsView()
+                .environmentObject(session)
+                .frame(width: 420, height: 640)
         }
         .onAppear {
             session.start()

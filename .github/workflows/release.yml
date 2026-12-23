@@ -1,0 +1,81 @@
+name: Release
+
+# 推送 v* tag 时构建 Mac 安装包，并发布到同名 GitHub Release。
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          RAW="${GITHUB_REF_NAME#v}"
+          if [[ "$RAW" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
+            VERSION="$RAW"
+          else
+            echo "Tag must look like v1.1, got: ${GITHUB_REF_NAME}" >&2
+            exit 1
+          fi
+          xcodebuild \
+            -project SitBreak.xcodeproj \
+            -scheme SitBreakMac \
+            -configuration Release \
+            -destination "generic/platform=macOS" \
+            -derivedDataPath build \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ENABLE_HARDENED_RUNTIME=NO \
+            MARKETING_VERSION="$VERSION" \
+            CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+            build
+          lipo -info "build/Build/Products/Release/起身.app/Contents/MacOS/起身"
+
+      - name: Zip
+        run: |
+          set -euo pipefail
+          APP="build/Build/Products/Release/起身.app"
+          test -d "$APP"
+          ditto -c -k --keepParent "$APP" "SitBreak-${GITHUB_REF_NAME}-macos.zip"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          ASSET="SitBreak-${TAG}-macos.zip"
+          cat > /tmp/release-notes.md <<EOF
+          起身 ${TAG} 的 macOS 包（arm64 + x86_64，未签名）。
+
+          解压后把 起身.app 拖进「应用程序」。
+
+          若系统提示已损坏或无法打开，在终端执行：
+
+              xattr -dr com.apple.quarantine /Applications/起身.app
+
+          iPhone 版请用 Xcode 打开本仓库安装。
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" \
+              --title "起身 ${TAG}" \
+              --notes-file /tmp/release-notes.md
+          fi

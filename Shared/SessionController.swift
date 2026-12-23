@@ -14,15 +14,18 @@ final class SessionController: ObservableObject {
     @Published private(set) var snapshot: SessionSnapshot
     @Published var now = Date()
     @Published var showSettings = false
+    @Published var showStats = false
     @Published private(set) var idleSeconds: TimeInterval = 0
     @Published private(set) var workResumeSeconds: TimeInterval = 0
     @Published private(set) var notificationStatus = "通知权限检查中"
 
     let role: DeviceRole
     let sync: SyncEngine
+    let activity = ActivityStore()
 
     private var timer: Timer?
     private var lastPublishedAt = Date.distantPast
+    private var cancellables = Set<AnyCancellable>()
     private let storageKey = "sitbreak.snapshot"
 
     init(role: DeviceRole) {
@@ -35,12 +38,29 @@ final class SessionController: ObservableObject {
             self.snapshot = .fresh(role: role)
         }
         SessionController.shared = self
+        activity.reconcile(with: snapshot, now: Date())
+        activity.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+        activity.onChange = { [weak self] in
+            guard let self else { return }
+            self.sync.publish(history: self.activity.payload)
+        }
 
         sync.onSnapshot = { [weak self] remote in
             self?.applyRemote(remote)
         }
         sync.onCommand = { [weak self] command, _ in
             self?.handle(command, fromRemote: true)
+        }
+        sync.onHistory = { [weak self] remote in
+            self?.applyRemoteHistory(remote)
+        }
+        sync.onPeerConnected = { [weak self] in
+            guard let self else { return }
+            self.sync.publish(history: self.activity.payload)
         }
         NotificationScheduler.shared.onCommand = { [weak self] command in
             self?.handle(command, fromRemote: false)
@@ -109,6 +129,7 @@ final class SessionController: ObservableObject {
         NotificationScheduler.shared.requestPermission()
         refreshNotificationStatus()
         sync.start()
+        sync.publish(history: activity.payload)
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor in
@@ -122,8 +143,7 @@ final class SessionController: ObservableObject {
         var next = snapshot
         next.settings = settings
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
         rescheduleNotification()
     }
 
@@ -152,8 +172,7 @@ final class SessionController: ObservableObject {
         next.sitStartedAt = nil
         next.snoozeUntil = nil
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
         NotificationScheduler.shared.cancelReminder()
     }
 
@@ -162,8 +181,7 @@ final class SessionController: ObservableObject {
         next.phase = .snoozed
         next.snoozeUntil = Date().addingTimeInterval(settings.snoozeSeconds)
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
         rescheduleNotification()
     }
 
@@ -175,8 +193,7 @@ final class SessionController: ObservableObject {
         next.restStartedAt = nil
         next.snoozeUntil = nil
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
         NotificationScheduler.shared.cancelReminder()
     }
 
@@ -188,8 +205,7 @@ final class SessionController: ObservableObject {
         next.restStartedAt = nil
         next.snoozeUntil = nil
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
     }
 
     func startSitting() {
@@ -200,8 +216,7 @@ final class SessionController: ObservableObject {
         next.restStartedAt = nil
         next.snoozeUntil = nil
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
         rescheduleNotification()
     }
 
@@ -210,8 +225,7 @@ final class SessionController: ObservableObject {
         next.phase = .reminding
         next.mutedDay = nil
         bump(&next)
-        snapshot = next
-        persistAndPublish()
+        replaceSnapshot(next, publish: true)
         if settings.reminderStyle == .notification {
             NotificationScheduler.shared.deliverNow(restMinutes: settings.restMinutes)
         }
@@ -238,8 +252,7 @@ final class SessionController: ObservableObject {
                 next.phase = .waiting
                 bump(&next)
             }
-            snapshot = next
-            persistLocal()
+            replaceSnapshot(next, publish: false)
             publishHeartbeatIfNeeded()
             return
         }
@@ -292,8 +305,7 @@ final class SessionController: ObservableObject {
         }
 
         let phaseChanged = next.phase != snapshot.phase || next.settings != snapshot.settings
-        snapshot = next
-        persistLocal()
+        replaceSnapshot(next, publish: false)
         if phaseChanged {
             persistAndPublish()
             onPhaseChanged()
@@ -318,16 +330,14 @@ final class SessionController: ObservableObject {
             if let start = next.sitStartedAt, now.timeIntervalSince(start) >= next.settings.sitSeconds {
                 next.phase = .reminding
                 bump(&next)
-                snapshot = next
-                persistAndPublish()
+                replaceSnapshot(next, publish: true)
                 onPhaseChanged()
             }
         case .snoozed:
             if let until = next.snoozeUntil, now >= until {
                 next.phase = .reminding
                 bump(&next)
-                snapshot = next
-                persistAndPublish()
+                replaceSnapshot(next, publish: true)
                 onPhaseChanged()
             }
         case .resting:
@@ -335,8 +345,7 @@ final class SessionController: ObservableObject {
                 next.phase = .waiting
                 next.restStartedAt = nil
                 bump(&next)
-                snapshot = next
-                persistAndPublish()
+                replaceSnapshot(next, publish: true)
             }
         default:
             break
@@ -352,10 +361,26 @@ final class SessionController: ObservableObject {
             return
         }
         let oldPhase = snapshot.phase
-        snapshot = remote
-        persistLocal()
+        replaceSnapshot(remote, publish: false)
         if oldPhase != remote.phase {
             onPhaseChanged()
+        }
+    }
+
+    private func applyRemoteHistory(_ remote: ActivityLogPayload) {
+        if activity.merge(remote.spans) {
+            activity.reconcile(with: snapshot, now: Date())
+        }
+    }
+
+    private func replaceSnapshot(_ next: SessionSnapshot, publish: Bool) {
+        let previous = snapshot
+        snapshot = next
+        activity.track(from: previous, to: next, now: Date())
+        if publish {
+            persistAndPublish()
+        } else {
+            persistLocal()
         }
     }
 
