@@ -1,6 +1,17 @@
+<img width="120" src="./Shared/Assets.xcassets/AppIcon.appiconset/sitbreak256w.png" />
+
 # 起身
 
 Mac 和 iPhone 共用的久坐提醒。默认坐 30 分钟后提醒起身，休息 3 分钟。
+
+
+
+<img width="4056" height="3042" alt="macos-notification" src="https://github.com/user-attachments/assets/0b598016-e136-4a56-9c31-7edab9c7bf36" />
+<img width="4056" height="3042" alt="macos-working" src="https://github.com/user-attachments/assets/4f3aef11-ed9f-4762-b4f9-9e30a2ea123e" />
+
+<img width="400" alt="ios-notification" src="https://github.com/user-attachments/assets/6b5cd946-4599-4e8c-8430-13100958610a" />
+<img width="400" alt="ios-resting" src="https://github.com/user-attachments/assets/a2704376-af5c-4674-925f-634299eb71d0" />
+
 
 ## 功能
 
